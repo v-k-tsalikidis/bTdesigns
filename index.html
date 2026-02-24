@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ερωτηματολόγιο Εταιρικής Ταυτότητας (Branding) | bTdesigns</title>
+
+
+
+    <style>
+        :root {
+            /* bTdesigns Theme: Soft Premium Lavender */
+            --primary: #4A4E69;
+            /* Deep Purple/Grey */
+            --accent: #9A8C98;
+            /* Dusty Lilac */
+            --bg: #F2E9E4;
+            /* Soft Cream/Lavender */
+            --text: #22223b;
+            --white: #FFFFFF;
+            --input-bg: #FCFAFA;
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Times New Roman', Times, serif;
+            color: var(--primary);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+            background: var(--white);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .header img {
+            max-width: 140px;
+            margin-bottom: 1rem;
+        }
+
+        .header-contact {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        /* Form Sections */
+        .section {
+            margin-bottom: 3rem;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            font-size: 1.2rem;
+        }
+
+        .intro-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Inputs */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .sub-label {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: var(--input-bg);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1rem;
+            color: #333;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Print friendly spacing for handwritten notes */
+        @media print {
+            textarea {
+                min-height: 100px;
+                border: 1px solid #ccc;
+                /* Ensure visible in print */
+            }
+        }
+
+        /* Checkboxes */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input {
+            margin-right: 0.5rem;
+            accent-color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn-print {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+            z-index: 100;
+        }
+
+        
+        .btn-submit {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            background: #333;
+        }
+
+        .btn-print:hover {
+            transform: scale(1.05);
+        }
+
+        /* Print Override */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .btn-print {
+                display: none;
+            }
+
+            .section-title {
+                color: var(--primary);
+                background: none;
+                padding-left: 0;
+                border-bottom: 2px solid var(--secondary);
+            }
+
+            input,
+            textarea {
+                background: white;
+                border: 1px solid #999;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+
+    <div class="container">
+
+        <!-- Formspree Integration -->
+        <form action="https://formspree.io/f/v.tsalikidis@gmail.com" method="POST">
+
+        <div class="header">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjMwIiBoZWlnaHQ9IjIzMCIgdmlld0JveD0iMCAwIDIzMCAyMzAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik04NCAyOUgxMTlWMzguMzEyNUgxMDYuMTU0VjE3OEg5Ni44NDU3VjM4LjMxMjVIODRWMjlaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzAgNDVINDYuNTY5MUM1Mi43MTI4IDQ1IDU2LjYyMjMgNDYuNDggNTkuOTczNCA0OS4yNTVDNjMuMTM4MyA1Mi4yMTUgNjUgNTYuMjg1IDY1IDYxLjQ2NUM2NSA2MS40NjUgNjUgMTA4LjI3IDY1IDEwOC42NEM2NC44MTM4IDExMy40NSA2Mi45NTIxIDExNy4xNSA1OS45NzM0IDExOS45MjVDNTkuNzg3MiAxMjAuMTEgNTkuNjAxMSAxMjAuMjk1IDU5LjQxNDkgMTIwLjQ4QzU5LjYwMTEgMTIwLjY2NSA1OS43ODcyIDEyMC44NSA1OS45NzM0IDEyMS4wMzVDNjMuMTM4MyAxMjMuODEgNjUgMTI3Ljg4IDY1IDEzMy4wNlYxNzYuNTM1QzY1IDE4MS43MTUgNjMuMTM4MyAxODUuNiA1OS45NzM0IDE4OC41NkM1Ni42MjIzIDE5MS41MiA1Mi43MTI4IDE5MyA0Ni41NjkxIDE5M0gzMFY0NVpNMzkuMzA4NSA1Mi43N1YxMTYuNTk1SDQ2LjU2OTFDNDkuMTc1NSAxMTYuNDEgNTEuNzgxOSAxMTUuNjcgNTMuMjcxMyAxMTQuMDA1QzU0LjM4ODMgMTEyLjcxIDU1LjEzMyAxMTEuMDQ1IDU1LjMxOTIgMTA5LjE5NUM1NS4zMTkyIDEwOS4wMSA1NS41MDUzIDEwOC4wODUgNTUuNTA1MyAxMDcuOVY2MS40NjVDNTUuNTA1MyA1OC44NzUgNTQuNTc0NSA1Ni44NCA1My4yNzEzIDU1LjM2QzUxLjc4MTkgNTMuNjk1IDQ5LjE3NTUgNTIuOTU1IDQ2LjU2OTEgNTIuNzdIMzkuMzA4NVpNMzkuMzA4NSAxODUuMDQ1SDQ2LjU2OTFDNDkuMTc1NSAxODUuMDQ1IDUxLjc4MTkgMTg0LjMwNSA1My4yNzEzIDE4Mi42NEM1NC41NzQ1IDE4MC45NzUgNTUuNTA1MyAxNzguOTQgNTUuNTA1MyAxNzYuNTM1VjEzNC4zNTVDNTUuNTA1MyAxMzEuOTUgNTQuNTc0NSAxMjkuOTE1IDUzLjI3MTMgMTI4LjQzNUM1MS43ODE5IDEyNi43NyA0OS41NDc5IDEyNi4wMyA0Ni45NDE1IDEyNS44NDVIMzkuMzA4NVYxODUuMDQ1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTEzOCA0NUgxNTQuNTY5QzE2MC43MTMgNDUgMTY0LjYyMiA0Ni40OCAxNjcuOTczIDQ5LjQ0QzE3MS4xMzggNTIuMjE1IDE3MyA1Ni4yODUgMTczIDYxLjQ2NVYxNzYuNTM1QzE3MyAxODEuNzE1IDE3MS4xMzggMTg1LjYgMTY3Ljk3MyAxODguNTZDMTY0LjYyMiAxOTEuNTIgMTYwLjcxMyAxOTMgMTU0LjU2OSAxOTNIMTM4VjQ1Wk0xNDcuMzA5IDE4NS4wNDVIMTU0LjU2OUMxNTcuMTc2IDE4NS4wNDUgMTU5Ljc4MiAxODQuMzA1IDE2MS4yNzEgMTgyLjY0QzE2Mi41NzQgMTgwLjk3NSAxNjMuNTA1IDE3OC45NCAxNjMuNTA1IDE3Ni41MzVWNjEuNDY1QzE2My41MDUgNTguODc1IDE2Mi41NzQgNTYuODQgMTYxLjI3MSA1NS4zNkMxNTkuNzgyIDUzLjY5NSAxNTcuMTc2IDUyLjk1NSAxNTQuNTY5IDUyLjc3SDE0Ny4zMDlWMTg1LjA0NVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0xODcuNDU3IDc2SDE5My41NjVWNzguMTA1NUgxODcuNDU3QzE4Ni45MTkgNzguMTA1NSAxODYuNDk3IDc4LjMxMTkgMTg2LjE5IDc4LjYwMDlDMTg1Ljg0NCA3OC45MzEyIDE4NS42NTIgNzkuNTUwNSAxODUuNjUyIDgwLjE2OTdDMTg1LjY1MiA4MC43ODkgMTg1Ljg0NCA4MS40MDgzIDE4Ni4xOSA4MS42OTczQzE4Ni40OTcgODIuMDI3NSAxODYuOTE5IDgyLjE1MTQgMTg3LjQ1NyA4Mi4xNTE0QzE4OS4zNzggODIuMTUxNCAxOTEuMTA3IDgyLjAyNzUgMTkyLjU2NiA4MS42OTczQzE5NC4wMjYgODEuNDA4MyAxOTUuMzcxIDgxLjAzNjcgMTk2LjU2MSA4MC41ODI2QzE5Ny43NTIgODAuMTI4NCAxOTguOTA1IDc5LjYzMyAxOTkuOTQyIDc5LjA5NjNDMjAwLjUxOCA3OC44ODk5IDIwMS4wMTcgNzguNjgzNSAyMDEuNTU1IDc4LjQzNThDMjAyLjQgNzguMDY0MiAyMDMuMzIyIDc3LjczMzkgMjA0LjMyMSA3Ny40ODYyQzIwNS4zMiA3Ny4xOTcyIDIwNi4zOTUgNzYuOTQ5NSAyMDcuNTg2IDc2Ljc4NDRDMjA4LjczOSA3Ni42MTkzIDIxMC4wODMgNzYuNjYwNSAyMTEuNTgxIDc2LjY2MDVDMjEyLjExOSA3Ni42NjA1IDIxMi41OCA3Ni43NDMxIDIxMy4wMDIgNzYuOTQ5NUMyMTMuNDI1IDc3LjE1NiAyMTMuNzcxIDc3LjQ0NSAyMTQuMDc4IDc3Ljc3NTJDMjE0LjM0NyA3OC4xNDY4IDIxNC41NzcgNzguNjAwOSAyMTQuNzcgNzkuMDk2M0MyMTQuOTIzIDc5LjYzMyAyMTUgODAuMjUyMyAyMTUgODAuOTEyOEMyMTUgODIuMjMzOSAyMTQuNjkzIDgzLjE0MjIgMjE0LjA3OCA4My44ODUzQzIxMy40NjMgODQuNTg3MiAyMTIuNjU3IDg1IDIxMS41ODEgODVIMjA1LjQzNVY4Mi44NTMySDIxMS41ODFDMjEyLjA4MSA4Mi44NTMyIDIxMi41MDMgODIuNjg4MSAyMTIuODQ5IDgyLjM5OTFDMjEzLjE5NSA4Mi4wNjg4IDIxMy4zNDggODEuNDQ5NSAyMTMuMzQ4IDgwLjgzMDNDMjEzLjM0OCA4MC4yMTEgMjEzLjE5NSA3OS41OTE3IDIxMi44NDkgNzkuMzAyN0MyMTIuNTAzIDc4Ljk3MjUgMjEyLjA4MSA3OC44NDg2IDIxMS41ODEgNzguODQ4NkMyMDkuNjIyIDc4Ljg0ODYgMjA3Ljg5MyA3OC45NzI1IDIwNi40MzQgNzkuMzAyN0MyMDQuOTc0IDc5LjU5MTcgMjAzLjYyOSA3OS45NjMzIDIwMi40MzkgODAuNDE3NEMyMDEuNTU1IDgwLjc4OSAyMDAuNzQ4IDgxLjA3OCAxOTkuOTQyIDgxLjQ0OTVDMTk5Ljk0MiA4MS40NDk1IDE5OC4yOSA4Mi4xOTI3IDE5Ny40NDUgODIuNTY0MkMxOTYuNiA4Mi45MzU4IDE5NS42NzggODMuMjY2MSAxOTQuNzE3IDgzLjUxMzhDMTkzLjcxOSA4My44MDI3IDE5Mi42MDUgODQuMDUwNSAxOTEuNDUyIDg0LjIxNTZDMTkwLjI2MSA4NC4zODA3IDE4OC45MTcgODQuMzM5NSAxODcuNDU3IDg0LjMzOTVDMTg2LjkxOSA4NC4zMzk1IDE4Ni40MiA4NC4yNTY5IDE4NS45OTggODQuMDUwNUMxODUuNjEzIDgzLjg0NCAxODUuMjI5IDgzLjU1NSAxODQuOTYgODMuMjI0OEMxODQuNjUzIDgyLjg1MzIgMTg0LjQyMyA4Mi4zOTkxIDE4NC4yNjkgODEuOTAzN0MxODQuMTE1IDgxLjM2NyAxODQgODAuNzA2NCAxODQgODAuMDg3MkMxODQgNzguNzY2MSAxODQuMzA3IDc3Ljg1NzggMTg0LjkyMiA3Ny4xMTQ3QzE4NS41MzcgNzYuNDEyOCAxODYuMzgyIDc2IDE4Ny40NTcgNzZaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjAzLjYyMiAxMDEuODYySDE4NFYxMDBIMjE1VjEwMS44NjJMMTk1LjM3OCAxMDUuMTM4SDIxNVYxMDdIMTg0VjEwNS4xMzhMMjAzLjYyMiAxMDEuODYyWiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTE5NS41MyAxMjNWMTI0Ljg5OEgxODYuNTI5QzE4Ni4wMTQgMTI0Ljg5OCAxODUuNTc3IDEyNS4wMSAxODUuMjYgMTI1LjMwOEMxODQuOTAzIDEyNS42MDUgMTg0LjcwNSAxMjUuOTc3IDE4NC43MDUgMTI2LjUzNkMxODQuNzA1IDEyNy4wOTQgMTg0LjkwMyAxMjcuNDI5IDE4NS4yNiAxMjcuNjg5QzE4NS41NzcgMTI3Ljk4NyAxODYuMDE0IDEyOC4wNjIgMTg2LjUyOSAxMjguMDYySDIxMS40NzFDMjExLjk4NiAxMjguMDYyIDIxMi40MjMgMTI3Ljk4NyAyMTIuNzc5IDEyNy42ODlDMjEzLjEzNiAxMjcuNDI5IDIxMy4yOTUgMTI3LjA5NCAyMTMuMjk1IDEyNi41MzZDMjEzLjI5NSAxMjUuOTc3IDIxMy4xMzYgMTI1LjYwNSAyMTIuNzc5IDEyNS4zMDhDMjEyLjQyMyAxMjUuMDEgMjExLjk4NiAxMjQuODk4IDIxMS40NzEgMTI0Ljg5OEgyMDEuOTE0VjEyNi4wODlIMTk5Ljg5MlYxMjNIMjExLjUxMUMyMTIuNjIxIDEyMyAyMTMuNDU0IDEyMy40NDcgMjE0LjA0OCAxMjQuMDc5QzIxNC42ODMgMTI0Ljc0OSAyMTUgMTI1LjMwOCAyMTUgMTI2LjQ5OEMyMTUgMTI3LjA5NCAyMTQuOTIxIDEyNy41NzggMjE0Ljc2MiAxMjguMDYyQzIxNC42MDMgMTI4LjUwOCAyMTQuMzY2IDEyOC44NDMgMjE0LjA0OCAxMjkuMTc4QzIxMy43MzEgMTI5LjUxMyAyMTMuMzc0IDEyOS42OTkgMjEyLjk3OCAxMjkuODQ4QzIxMi41NDIgMTMwLjAzNCAyMTIuMDY2IDEyOS45OTcgMjExLjUxMSAxMjkuOTk3SDE4Ni41MjlDMTg1Ljk3NCAxMjkuOTk3IDE4NS40NTggMTMwLjAzNCAxODUuMDYyIDEyOS44NDhDMTg0LjYyNiAxMjkuNjk5IDE4NC4yNjkgMTI5LjUxMyAxODMuOTUyIDEyOS4xNzhDMTgzLjY3NCAxMjguODQzIDE4My40MzYgMTI4LjUwOCAxODMuMjc4IDEyOC4wNjJDMTgzLjExOSAxMjcuNTc4IDE4MyAxMjcuMDk0IDE4MyAxMjYuNDk4QzE4MyAxMjUuMzA4IDE4My4zMTcgMTI0Ljc0OSAxODMuOTUyIDEyNC4wNzlDMTg0LjU4NiAxMjMuNDQ3IDE4NS40MTkgMTIzIDE4Ni41MjkgMTIzSDE5NS41M1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMTUgMTQ3SDE4NFYxNDVIMjE1VjE0N1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0xODcuNDU3IDE2M0gxOTMuNTY1VjE2NC44NzJIMTg3LjQ1N0MxODYuOTE5IDE2NC44NzIgMTg2LjQ5NyAxNjUuMDU1IDE4Ni4xOSAxNjUuMzEyQzE4NS44NDQgMTY1LjYwNiAxODUuNjUyIDE2Ni4xNTYgMTg1LjY1MiAxNjYuNzA2QzE4NS42NTIgMTY3LjI1NyAxODUuODQ0IDE2Ny44MDcgMTg2LjE5IDE2OC4wNjRDMTg2LjQ5NyAxNjguMzU4IDE4Ni45MTkgMTY4LjQ2OCAxODcuNDU3IDE2OC40NjhDMTg5LjM3OCAxNjguNDY4IDE5MS4xMDcgMTY4LjM1OCAxOTIuNTY2IDE2OC4wNjRDMTk0LjAyNiAxNjcuODA3IDE5NS4zNzEgMTY3LjQ3NyAxOTYuNTYxIDE2Ny4wNzNDMTk3Ljc1MiAxNjYuNjcgMTk4LjkwNSAxNjYuMjI5IDE5OS45NDIgMTY1Ljc1MkMyMDAuNTE4IDE2NS41NjkgMjAxLjAxNyAxNjUuMzg1IDIwMS41NTUgMTY1LjE2NUMyMDIuNCAxNjQuODM1IDIwMy4zMjIgMTY0LjU0MSAyMDQuMzIxIDE2NC4zMjFDMjA1LjMyIDE2NC4wNjQgMjA2LjM5NSAxNjMuODQ0IDIwNy41ODYgMTYzLjY5N0MyMDguNzM5IDE2My41NSAyMTAuMDgzIDE2My41ODcgMjExLjU4MSAxNjMuNTg3QzIxMi4xMTkgMTYzLjU4NyAyMTIuNTggMTYzLjY2MSAyMTMuMDAyIDE2My44NDRDMjEzLjQyNSAxNjQuMDI4IDIxMy43NzEgMTY0LjI4NCAyMTQuMDc4IDE2NC41NzhDMjE0LjM0NyAxNjQuOTA4IDIxNC41NzcgMTY1LjMxMiAyMTQuNzcgMTY1Ljc1MkMyMTQuOTIzIDE2Ni4yMjkgMjE1IDE2Ni43OCAyMTUgMTY3LjM2N0MyMTUgMTY4LjU0MSAyMTQuNjkzIDE2OS4zNDkgMjE0LjA3OCAxNzAuMDA5QzIxMy40NjMgMTcwLjYzMyAyMTIuNjU3IDE3MSAyMTEuNTgxIDE3MUgyMDUuNDM1VjE2OS4wOTJIMjExLjU4MUMyMTIuMDgxIDE2OS4wOTIgMjEyLjUwMyAxNjguOTQ1IDIxMi44NDkgMTY4LjY4OEMyMTMuMTk1IDE2OC4zOTQgMjEzLjM0OCAxNjcuODQ0IDIxMy4zNDggMTY3LjI5NEMyMTMuMzQ4IDE2Ni43NDMgMjEzLjE5NSAxNjYuMTkzIDIxMi44NDkgMTY1LjkzNkMyMTIuNTAzIDE2NS42NDIgMjEyLjA4MSAxNjUuNTMyIDIxMS41ODEgMTY1LjUzMkMyMDkuNjIyIDE2NS41MzIgMjA3Ljg5MyAxNjUuNjQyIDIwNi40MzQgMTY1LjkzNkMyMDQuOTc0IDE2Ni4xOTMgMjAzLjYyOSAxNjYuNTIzIDIwMi40MzkgMTY2LjkyN0MyMDEuNTU1IDE2Ny4yNTcgMjAwLjc0OCAxNjcuNTE0IDE5OS45NDIgMTY3Ljg0NEMxOTkuOTQyIDE2Ny44NDQgMTk4LjI5IDE2OC41MDUgMTk3LjQ0NSAxNjguODM1QzE5Ni42IDE2OS4xNjUgMTk1LjY3OCAxNjkuNDU5IDE5NC43MTcgMTY5LjY3OUMxOTMuNzE5IDE2OS45MzYgMTkyLjYwNSAxNzAuMTU2IDE5MS40NTIgMTcwLjMwM0MxOTAuMjYxIDE3MC40NSAxODguOTE3IDE3MC40MTMgMTg3LjQ1NyAxNzAuNDEzQzE4Ni45MTkgMTcwLjQxMyAxODYuNDIgMTcwLjMzOSAxODUuOTk4IDE3MC4xNTZDMTg1LjYxMyAxNjkuOTcyIDE4NS4yMjkgMTY5LjcxNiAxODQuOTYgMTY5LjQyMkMxODQuNjUzIDE2OS4wOTIgMTg0LjQyMyAxNjguNjg4IDE4NC4yNjkgMTY4LjI0OEMxODQuMTE1IDE2Ny43NzEgMTg0IDE2Ny4xODMgMTg0IDE2Ni42MzNDMTg0IDE2NS40NTkgMTg0LjMwNyAxNjQuNjUxIDE4NC45MjIgMTYzLjk5MUMxODUuNTM3IDE2My4zNjcgMTg2LjM4MiAxNjMgMTg3LjQ1NyAxNjNaIiBmaWxsPSJibGFjayIvPgo8cmVjdCB4PSIwLjUiIHk9IjAuNSIgd2lkdGg9IjIyOSIgaGVpZ2h0PSIyMjkiIHN0cm9rZT0iYmxhY2siLz4KPC9zdmc+Cg==" alt="bTdesigns Logo">
+            <h2>Ερωτηματολόγιο Εταιρικής Ταυτότητας (Branding) Συνεργάτη</h2>
+            <div class="header-contact">
+                <strong>Βασίλειος Τσαλικίδης</strong> | v.tsalikidis@gmail.com | +30 69 84 38 86 13
+            </div>
+        </div>
+
+        <p class="intro-text" style="text-align: center;">
+            Αυτό το ερωτηματολόγιο είναι το πρώτο βήμα για να ανακαλύψουμε τις πραγματικές δυνατότητες της εταιρείας
+            σας.<br>
+            Δεν υπάρχουν σωστές ή λάθος απαντήσεις. Απαντήστε ειλικρινά.
+        </p>
+
+        <!-- 1. Essence -->
+        <div class="section">
+            <h3 class="section-title">1. Η Ουσία (The Core)</h3>
+
+            <div class="form-group">
+                <label>1.1 Ποιο είναι το όνομα της εταιρείας/brand;</label>
+                <input type="text" name="brand_name" placeholder="Π.χ. Omnya.gr" required>
+            </div>
+
+            <div class="form-group">
+                <label>1.2 Σε μία πρόταση, τι ακριβώς κάνετε;</label>
+                <textarea name="activity_description" placeholder="Περιγράψτε τη δραστηριότητά σας..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>1.3 Ποια είναι η Αποστολή σας;</label>
+                <span class="sub-label">Πέρα από το κέρδος, γιατί υπάρχει η εταιρεία;</span>
+                <textarea name="mission_statement" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>1.4 Ποιες είναι οι 3 βασικές Αξίες σας;</label>
+                <span class="sub-label">Π.χ. Ακεραιότητα, Καινοτομία, Ζεστασιά, Ταχύτητα.</span>
+                <input type="text" name="core_value_1" placeholder="1." style="margin-bottom: 0.5rem;" required>
+                <input type="text" name="core_value_2" placeholder="2." style="margin-bottom: 0.5rem;">
+                <input type="text" name="core_value_3" placeholder="3.">
+            </div>
+        </div>
+
+        <!-- 2. Audience -->
+        <div class="section">
+            <h3 class="section-title">2. Το Κοινό σας</h3>
+
+            <div class="form-group">
+                <label>2.1 Ποιος είναι ο ιδανικός πελάτης (Target Group / Persona);</label>
+                <span class="sub-label">Ηλικία, επάγγελμα, φόβοι, επιθυμίες.</span>
+                <textarea name="target_audience" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>2.2 Ποιο πρόβλημα λύνετε για αυτούς;</label>
+                <textarea name="problem_solved" required></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label>2.3 Ποιοι είναι οι κύριοι ανταγωνιστές σας;</label>
+                <span class="sub-label">Αναφέρετε 2-3 εταιρείες με τις οποίες ανταγωνίζεστε.</span>
+                <textarea name="competitors" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>2.4 Πώς θέλετε να ΝΙΩΘΟΥΝ όταν έρχονται σε επαφή μαζί σας;</label>
+                <span class="sub-label">Ασφαλείς; Ενθουσιασμένοι; Δυνατοί; Χαλαροί;</span>
+                <input type="text" name="brand_feeling" required>
+            </div>
+        </div>
+
+        <!-- 3. Visuals -->
+        <div class="section">
+            <h3 class="section-title">3. Η Εικόνα σας</h3>
+
+            <div class="form-group">
+                <label>3.1 Έχετε ήδη λογότυπο/branding;</label>
+                <select name="existing_branding">
+                    <option>Όχι, ξεκινάμε από το μηδέν.</option>
+                    <option>Ναι, αλλά θέλω ανανέωση (refresh).</option>
+                    <option>Ναι, και θέλω να το κρατήσω (επισυνάψτε το).</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>3.2 Ποιες λέξεις-κλειδιά περιγράφουν την αισθητική που θέλετε;</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Minimal"> Minimal / Καθαρό</div>
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Luxury"> Luxury / Premium</div>
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Playful"> Playful / Διασκεδαστικό</div>
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Corporate"> Corporate / Σοβαρό</div>
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Vintage"> Vintage / Retro</div>
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Modern"> Modern / Tech</div>
+                    <div class="checkbox-item"><input type="checkbox" name="aesthetic[]" value="Natural"> Natural / Οργανικό</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3.3 Χρωματικές Προτιμήσεις:</label>
+                <span class="sub-label">Υπάρχουν χρώματα που αγαπάτε ή μισείτε;</span>
+                <textarea name="color_preferences" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>3.4 Στυλ Γραμματοσειράς:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item"><input type="checkbox" name="typography[]" value="Serif"> Serif (Παραδοσιακό, Κομψό όπως Vogue)</div>
+                    <div class="checkbox-item"><input type="checkbox" name="typography[]" value="Sans-Serif"> Sans-Serif (Μοντέρνο, Καθαρό όπως Google)</div>
+                    <div class="checkbox-item"><input type="checkbox" name="typography[]" value="Let Designer Decide"> Αφήνω την επιλογή σε εσάς</div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 4. Technical & SEO -->
+        <div class="section">
+            <h3 class="section-title">4. Τεχνικά Χαρακτηριστικά (Technical & SEO)</h3>
+
+            <div class="form-group">
+                <label>5.1 Επιθυμητό Domain Name (Όνομα Σελίδας):</label>
+                <span class="sub-label">Έχετε ήδη κάποιο στο μυαλό σας; (π.χ. mybrand.gr)</span>
+                <input type="text" name="desired_domain">
+            </div>
+
+            <div class="form-group">
+                <label>5.2 Στρατηγική SEO (Τοπικό ή Παγκόσμιο):</label>
+                <span class="sub-label">Σας ενδιαφέρει το Local SEO (τοπική κοινωνία) ή πελάτες σε όλη την
+                    Ελλάδα;</span>
+                <textarea rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>5.3 Εταιρικό Email Επικοινωνίας:</label>
+                <span class="sub-label">Ποιο email χρησιμοποιείτε (ή θέλετε να χρησιμοποιείτε) για τους πελάτες;</span>
+                <input type="email" name="contact_email" required>
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label>3.5 Έμπνευση / Σελίδες Αναφοράς:</label>
+            <span class="sub-label">Αναφέρετε 2-3 σελίδες που σας αρέσουν και ΓΙΑΤΙ.</span>
+            <textarea rows="3"></textarea>
+        </div>
+
+        <!-- 5. Practicalities -->
+        <div class="section">
+            <h3 class="section-title">5. Πρακτικά Θέματα (Practicalities)</h3>
+
+            <div class="form-group">
+                <label>5.1 Εκτιμώμενο Budget για το έργο:</label>
+                <select name="budget">
+                    <option value="">Επιλέξτε...</option>
+                    <option>€500 - €1,000</option>
+                    <option>€1,000 - €3,000</option>
+                    <option>€3,000 - €6,000</option>
+                    <option>€6,000 - €10,000</option>
+                    <option>€10,000+</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>5.2 Επιθυμητή ημερομηνία παράδοσης:</label>
+                <input type="text" name="deadline">
+            </div>
+
+            <div class="form-group">
+                <label>5.3 Κάτι άλλο που πρέπει να γνωρίζουμε;</label>
+                <textarea name="additional_info" rows="4"></textarea>
+            </div>
+        </div>
+
+        <!-- Signature Area -->
+        <div class="section" style="margin-top: 4rem; border-top: 1px dashed #ccc; padding-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; gap: 2rem;">
+                <div style="width: 50%;">
+                    <label>Όνοματεπώνυμο:</label>
+                    <input type="text" name="client_name" placeholder="Συμπληρώστε το όνομά σας" required
+                        style="border: none; border-bottom: 1px solid #333; border-radius: 0; background: transparent; padding-left: 0;">
+                </div>
+                <div style="width: 50%;">
+                    <label>Ημερομηνία:</label>
+                    <input type="date" name="submission_date" required
+                        style="border: none; border-bottom: 1px solid #333; border-radius: 0; background: transparent; padding-left: 0;">
+                </div>
+            </div>
+        </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+                <button type="submit" class="btn-submit">🚀 Αποστολή Απαντήσεων</button>
+            </div>
+            
+        </form>
+    </div>
+
+</body>
+
+</html>
